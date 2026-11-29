@@ -145,10 +145,13 @@ android {
         // AGP 9.3's documented/default Gradle line is 9.5.x. Keep the release-tested wrapper
         // rather than following lint's generic suggestion to use a newer Gradle release.
         disable 'MissingTranslation', 'AndroidGradlePluginVersion'
-        // Dependency upgrades are Renovate's job, and it opens a PR for each one. This lint
-        // check reports the same fact on every build, so keeping it only trains people to
+        // Dependency upgrades are Renovate's job, and it opens a PR for each one. These lint
+        // checks report the same fact on every build, so keeping them only trains people to
         // ignore the lint output. Renovate is configured for this repository.
-        disable 'NewerVersionAvailable'
+        // GradleDependency is the Google Maven counterpart of NewerVersionAvailable. With
+        // warningsAsErrors it fails every Renovate PR whenever any other upgrade is pending,
+        // so none of them can pass CI and automerge.
+        disable 'NewerVersionAvailable', 'GradleDependency'
         // es/fr/it/pt define a `many` plural category, which is correct CLDR for those
         // languages (compact values such as 1000000). English has no `many` category, so
         // adding one to the default plurals just moves the warning to UnusedQuantity —
@@ -168,6 +171,9 @@ android {
             // Some framework calls (e.g. Uri.parse, used by media3's MediaItem.Builder) would
             // otherwise throw "not mocked" in plain JUnit tests with no Robolectric.
             returnDefaultValues = true
+            // AGP 9.5's Compose Preview task, which lint depends on when screenshot tests are
+            // enabled, packages compiled resources and themes from each unit test variant.
+            includeAndroidResources = true
             all {
                 // PackageLayeringTest reads the main sources to assert the package graph stays
                 // acyclic. Point it at the tree explicitly rather than relying on the working
