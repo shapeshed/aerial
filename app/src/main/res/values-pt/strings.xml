@@ -136,4 +136,8 @@
     <string name="playback_format_unsupported">Formato de transmissão não suportado</string>
     <string name="previous_station">Estação anterior</string>
     <string name="station_options">Opções da estação</string>
+    <string name="widget_empty">Adicionar estações favoritas para vê-los aqui</string>
+    <string name="widget_previous">Anterior</string>
+    <string name="widget_pause">Pausar</string>
+    <string name="widget_next">Proximo</string>
 </resources>
