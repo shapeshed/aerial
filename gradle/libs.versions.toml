@@ -12,7 +12,7 @@
 [versions]
 agp = "9.5.3"
 kotlin = "2.4.21"
-ksp = "2.3.14"
+ksp = "2.3.16"
 hilt = "2.60.1"
 playPublisher = "4.1.2"
 screenshot = "0.0.1-alpha16"
